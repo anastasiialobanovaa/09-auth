@@ -30,13 +30,7 @@ export async function GET() {
           const parsed = parseSetCookie(cookieStr);
 
           if (parsed.value) {
-            cookieStore.set(parsed.name, parsed.value, {
-              path: parsed.path,
-              maxAge: parsed.maxAge,
-              httpOnly: parsed.httpOnly,
-              sameSite: "lax",
-              secure: false,
-            });
+            cookieStore.set(parsed.name, parsed.value, parsed);
           }
         }
         return NextResponse.json({ success: true }, { status: 200 });

@@ -19,13 +19,7 @@ export async function POST(req: NextRequest) {
         const parsed = parseSetCookie(cookieStr);
 
         if (parsed.value) {
-          cookieStore.set(parsed.name, parsed.value, {
-            path: parsed.path,
-            maxAge: parsed.maxAge,
-            httpOnly: parsed.httpOnly,
-            sameSite: "lax",
-            secure: false,
-          });
+          cookieStore.set(parsed.name, parsed.value, parsed);
         }
       }
 
