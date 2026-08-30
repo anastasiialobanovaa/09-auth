@@ -1,25 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { login } from "@/lib/api/clientApi";
 import { useAuthStore } from "@/lib/store/authStore";
 import { isAxiosError } from "axios";
 import css from "./SignInPage.module.css";
 
 const SignIn = () => {
-  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const setUser = useAuthStore((state) => state.setUser);
 
-  const handleSubmit = async (formData: FormData) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     try {
-      const email = formData.get("email") as string;
-      const password = formData.get("password") as string;
-
       const user = await login({ email, password });
       setUser(user);
-      router.push("/profile");
+      window.location.href = "/profile";
     } catch (error) {
       if (isAxiosError(error)) {
         setError(
@@ -33,7 +31,7 @@ const SignIn = () => {
 
   return (
     <main className={css.mainContent}>
-      <form className={css.form} action={handleSubmit}>
+      <form className={css.form} onSubmit={handleSubmit}>
         <h1 className={css.formTitle}>Sign in</h1>
 
         <div className={css.formGroup}>
@@ -43,6 +41,8 @@ const SignIn = () => {
             type="email"
             name="email"
             className={css.input}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
           />
         </div>
@@ -54,6 +54,8 @@ const SignIn = () => {
             type="password"
             name="password"
             className={css.input}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             required
           />
         </div>

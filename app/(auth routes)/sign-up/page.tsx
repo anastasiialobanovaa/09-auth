@@ -19,7 +19,7 @@ const SignUp = () => {
 
       const user = await register({ email, password });
       setUser(user);
-      router.push("/profile");
+      window.location.href = "/profile";
     } catch (error) {
       if (isAxiosError(error)) {
         setError(
