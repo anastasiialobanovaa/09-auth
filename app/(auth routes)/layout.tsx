@@ -2,6 +2,7 @@
 
 import { useEffect, useState, startTransition } from "react";
 import { useRouter } from "next/navigation";
+import css from "./AuthForm.module.css";
 
 type Props = {
   children: React.ReactNode;
@@ -18,5 +19,5 @@ export default function AuthRoutesLayout({ children }: Props) {
     });
   }, [router]);
 
-  return <>{loading ? <div>Loading...</div> : children}</>;
+  return <>{loading ? <div className={css.loading}>Loading...</div> : children}</>;
 }
