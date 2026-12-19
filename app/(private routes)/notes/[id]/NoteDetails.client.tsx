@@ -2,12 +2,15 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
 import css from "./NoteDetails.module.css";
 import { fetchNoteById } from "@/lib/api/clientApi";
+import NoteView from "@/components/NoteView/NoteView";
 
 const NoteDetailsClient = () => {
   const { id } = useParams<{ id: string }>();
+  const router = useRouter();
 
   const {
     data: note,
@@ -19,24 +22,23 @@ const NoteDetailsClient = () => {
     refetchOnMount: false,
   });
 
-  if (isLoading) return <p>Loading, please wait...</p>;
-
-  if (isError || !note) return <p>Something went wrong.</p>;
-
-  const formattedDate = note.updatedAt
-    ? `Updated at: ${note.updatedAt}`
-    : `Created at: ${note.createdAt}`;
-
   return (
     <main className={css.main}>
       <div className={css.container}>
-        <div className={css.item}>
-          <div className={css.header}>
-            <h2>{note.title}</h2>
-          </div>
-          <p className={css.tag}>{note.tag}</p>
-          <p className={css.content}>{note.content}</p>
-          <p className={css.date}>{formattedDate}</p>
+        <Link href="/notes/filter/all" className={css.back}>
+          ← All notes
+        </Link>
+        <div className={css.card}>
+          {isLoading && <p className={css.status}>Loading, please wait...</p>}
+          {!isLoading && (isError || !note) && (
+            <p className={css.status}>Something went wrong.</p>
+          )}
+          {note && (
+            <NoteView
+              note={note}
+              onDeleted={() => router.push("/notes/filter/all")}
+            />
+          )}
         </div>
       </div>
     </main>

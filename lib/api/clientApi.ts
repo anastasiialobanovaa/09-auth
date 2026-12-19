@@ -46,6 +46,16 @@ export const createNote = async (payload: CreateNotePayload): Promise<Note> => {
   return res.data;
 };
 
+export type UpdateNotePayload = Partial<CreateNotePayload>;
+
+export const updateNote = async (
+  id: string,
+  payload: UpdateNotePayload,
+): Promise<Note> => {
+  const res = await nextServer.patch<Note>(`/notes/${id}`, payload);
+  return res.data;
+};
+
 export const deleteNote = async (id: string): Promise<Note> => {
   const res = await nextServer.delete<Note>(`/notes/${id}`);
   return res.data;

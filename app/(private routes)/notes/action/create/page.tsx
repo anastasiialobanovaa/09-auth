@@ -24,8 +24,11 @@ const CreateNote = () => {
   return (
     <main className={css.main}>
       <div className={css.container}>
-        <h1 className={css.title}>Create note</h1>
-        <NoteForm />
+        <div className={css.card}>
+          <h1 className={css.title}>New note</h1>
+          <p className={css.subtitle}>Capture a thought, task or reminder.</p>
+          <NoteForm />
+        </div>
       </div>
     </main>
   );
