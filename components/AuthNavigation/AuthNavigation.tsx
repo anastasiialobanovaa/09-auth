@@ -7,7 +7,8 @@ import { useAuthStore } from "@/lib/store/authStore";
 import { logout } from "@/lib/api/clientApi";
 import css from "./AuthNavigation.module.css";
 
-const AuthNavigation = () => {
+// Avatar with a dropdown menu, shown only to signed-in users
+export const UserMenu = () => {
   const router = useRouter();
   const { isAuthenticated, user } = useAuthStore();
   const clearIsAuthenticated = useAuthStore(
@@ -15,7 +16,7 @@ const AuthNavigation = () => {
   );
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLLIElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   // close the menu on outside click and on Escape
   useEffect(() => {
@@ -45,11 +46,13 @@ const AuthNavigation = () => {
     router.push("/sign-in");
   };
 
+  if (!isAuthenticated) return null;
+
   const displayName = user?.username || user?.email || "";
   const initial = displayName.charAt(0).toUpperCase() || "?";
 
-  return isAuthenticated ? (
-    <li className={css.userMenu} ref={menuRef}>
+  return (
+    <div className={css.userMenu} ref={menuRef}>
       <button
         type="button"
         className={css.avatarButton}
@@ -95,8 +98,16 @@ const AuthNavigation = () => {
           </button>
         </div>
       )}
-    </li>
-  ) : (
+    </div>
+  );
+};
+
+// Login / Sign up links, shown only to guests
+export const GuestLinks = () => {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  if (isAuthenticated) return null;
+
+  return (
     <>
       <li className={css.navigationItem}>
         <Link href="/sign-in" prefetch={false} className={css.navigationLink}>
@@ -111,5 +122,3 @@ const AuthNavigation = () => {
     </>
   );
 };
-
-export default AuthNavigation;
