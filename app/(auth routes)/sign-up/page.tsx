@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { register } from "@/lib/api/clientApi";
 import { useAuthStore } from "@/lib/store/authStore";
-import { isAxiosError } from "axios";
+import { getAuthErrorMessage } from "@/lib/api/getAuthErrorMessage";
 import css from "../AuthForm.module.css";
 
 const SignUp = () => {
@@ -25,13 +25,7 @@ const SignUp = () => {
       setUser(user);
       router.push("/profile");
     } catch (error) {
-      if (isAxiosError(error)) {
-        setError(
-          error.response?.data?.error ?? error.message ?? "Oops... some error",
-        );
-      } else {
-        setError("Oops... some error");
-      }
+      setError(getAuthErrorMessage(error, "register"));
     } finally {
       setIsPending(false);
     }
