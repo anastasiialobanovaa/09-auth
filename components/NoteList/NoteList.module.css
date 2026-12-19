@@ -11,7 +11,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 300px;
+  min-height: 260px;
   padding: 32px;
   background: rgba(20, 19, 34, 0.85);
   border: 1px solid var(--border-strong);
@@ -125,7 +125,6 @@
 }
 
 .content {
-  flex-grow: 1;
   margin: 0 0 24px;
   font-size: 17px;
   line-height: 1.6;
@@ -139,12 +138,13 @@
 .footer {
   display: flex;
   align-items: center;
+  gap: 12px;
   justify-content: space-between;
   margin-top: auto;
 }
 
 .tag {
-  padding: 4px 16px;
+  padding: 4px 0;
   font-size: 16px;
   font-weight: 500;
   color: #c9ccff;
@@ -153,6 +153,7 @@
 
 .date {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 8px;
   font-size: 16px;
