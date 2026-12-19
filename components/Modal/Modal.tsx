@@ -10,7 +10,7 @@ interface ModalProps {
   children: React.ReactNode;
 }
 
-// true только в браузере: портал в document.body нельзя рендерить на сервере
+// true only in the browser: a portal into document.body can't render on the server
 const subscribe = () => () => {};
 const useIsClient = () =>
   useSyncExternalStore(

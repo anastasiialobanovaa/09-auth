@@ -98,7 +98,7 @@
   transform: translateY(-1px);
 }
 
-/* заголовки формы редактирования / создания */
+/* edit / create form headings */
 .formTitle {
   margin: 0 40px 8px 0;
   font-size: clamp(26px, 4vw, 34px);

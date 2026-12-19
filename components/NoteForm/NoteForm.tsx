@@ -14,11 +14,11 @@ const TITLE_MAX = 50;
 const CONTENT_MAX = 500;
 
 interface NoteFormProps {
-  /** Если передать заметку, форма работает в режиме редактирования */
+  /** Pass a note to switch the form into edit mode */
   note?: Note;
-  /** Что делать по кнопке Cancel (по умолчанию router.back()) */
+  /** Called on Cancel (defaults to router.back()) */
   onCancel?: () => void;
-  /** Что делать после успешного сохранения */
+  /** Called after a successful save */
   onSuccess?: (note: Note) => void;
 }
 
@@ -28,8 +28,8 @@ export default function NoteForm({ note, onCancel, onSuccess }: NoteFormProps) {
   const { draft, setDraft, clearDraft } = useNoteDraftStore();
   const isEdit = Boolean(note);
 
-  // в режиме создания значения живут в черновике (zustand + localStorage),
-  // в режиме редактирования — в локальном состоянии
+  // in create mode values live in the draft (zustand + localStorage),
+  // in edit mode they live in local state
   const [editValues, setEditValues] = useState<CreateNotePayload>({
     title: note?.title ?? "",
     content: note?.content ?? "",

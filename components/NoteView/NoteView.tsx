@@ -10,7 +10,7 @@ import css from "./NoteView.module.css";
 
 interface NoteViewProps {
   note: Note;
-  /** Вызывается после удаления заметки (закрыть модалку / уйти на список) */
+  /** Called after the note is deleted (close the modal / go back to the list) */
   onDeleted: () => void;
 }
 
