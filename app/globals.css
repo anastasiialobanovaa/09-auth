@@ -44,7 +44,7 @@ body {
   margin: 0;
   color: var(--text);
   background-color: var(--bg);
-  /* фиолетово-синее свечение по краям */
+  /* purple-blue glow around the edges */
   background-image:
     radial-gradient(900px 600px at 0% 20%, rgba(91, 61, 200, 0.28), transparent 60%),
     radial-gradient(800px 600px at 100% 0%, rgba(50, 70, 200, 0.25), transparent 60%),
