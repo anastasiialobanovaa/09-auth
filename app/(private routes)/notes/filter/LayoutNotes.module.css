@@ -1,19 +1,30 @@
 .container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 48px 24px 64px;
   display: flex;
-  flex-direction: row;
+  gap: 48px;
   flex: 1;
 }
 
 .sidebar {
-  width: 250px;
-  background-color: #2c2c2c;
-  color: white;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid #ddd;
+  width: 260px;
+  flex-shrink: 0;
 }
 
 .notesWrapper {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 16px 48px;
+  }
+  .sidebar {
+    width: 100%;
+  }
 }
