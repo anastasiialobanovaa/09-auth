@@ -10,7 +10,9 @@ const Footer = () => {
           <p>Developer: Anastasiia Lobanova</p>
           <p>
             Contact us:{" "}
-            <a href="mailto:student@notehub.app">student@notehub.app</a>
+            <a href="mailto:anastasiia.3124004@icloud.com">
+              anastasiia.3124004@icloud.com
+            </a>
           </p>
         </div>
       </div>

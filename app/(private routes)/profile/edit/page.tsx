@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useAuthStore } from "@/lib/store/authStore";
 import { updateMe } from "@/lib/api/clientApi";
 import { isAxiosError } from "axios";
-import css from "./EditProfilePage.module.css";
+import css from "../ProfilePage.module.css";
 
 const EditProfile = () => {
   const router = useRouter();
@@ -86,7 +86,7 @@ const EditProfile = () => {
             </button>
           </div>
 
-          {error && <p>{error}</p>}
+          {error && <p className={css.error}>{error}</p>}
         </form>
       </div>
     </main>

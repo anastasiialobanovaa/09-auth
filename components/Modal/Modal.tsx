@@ -1,7 +1,7 @@
 // components/Modal/Modal.tsx
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import css from "./Modal.module.css";
 
@@ -10,7 +10,18 @@ interface ModalProps {
   children: React.ReactNode;
 }
 
+// true only in the browser: a portal into document.body can't render on the server
+const subscribe = () => () => {};
+const useIsClient = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+
 export default function Modal({ onClose, children }: ModalProps) {
+  const isClient = useIsClient();
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -33,6 +44,8 @@ export default function Modal({ onClose, children }: ModalProps) {
     }
   };
 
+  if (!isClient) return null;
+
   return createPortal(
     <div
       className={css.backdrop}
@@ -40,7 +53,19 @@ export default function Modal({ onClose, children }: ModalProps) {
       aria-modal="true"
       onClick={handleBackdropClick}
     >
-      <div className={css.modal}>{children}</div>
+      <div className={css.modal}>
+        <button
+          type="button"
+          className={css.closeButton}
+          onClick={onClose}
+          aria-label="Close"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        {children}
+      </div>
     </div>,
     document.body,
   );
