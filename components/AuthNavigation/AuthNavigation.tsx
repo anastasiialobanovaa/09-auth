@@ -17,7 +17,7 @@ const AuthNavigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLLIElement>(null);
 
-  // закрываем меню по клику вне его и по Escape
+  // close the menu on outside click and on Escape
   useEffect(() => {
     if (!isMenuOpen) return;
 

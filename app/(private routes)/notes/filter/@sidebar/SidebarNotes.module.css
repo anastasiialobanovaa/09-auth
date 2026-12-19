@@ -44,7 +44,7 @@
   opacity: 1;
 }
 
-/* на мобилке меню становится горизонтальной лентой */
+/* on mobile the menu becomes a horizontal scrolling strip */
 @media (max-width: 900px) {
   .menuList {
     flex-direction: row;

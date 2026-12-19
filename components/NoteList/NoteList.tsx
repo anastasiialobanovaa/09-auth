@@ -35,7 +35,7 @@ export default function NoteList({ notes }: NoteListProps) {
     mutation.mutate(id);
   };
 
-  // закрываем меню "..." по клику в любом месте и по Escape
+  // close the "..." menu on any click and on Escape
   useEffect(() => {
     if (!openMenuId) return;
     const close = () => setOpenMenuId(null);
@@ -54,7 +54,7 @@ export default function NoteList({ notes }: NoteListProps) {
         <li key={note.id} className={css.listItem}>
           <div className={css.header}>
             <h2 className={css.title}>
-              {/* ссылка растянута на всю карточку через ::after */}
+              {/* the link is stretched over the whole card via ::after */}
               <Link href={`/notes/${note.id}`} className={css.cardLink}>
                 {note.title}
               </Link>

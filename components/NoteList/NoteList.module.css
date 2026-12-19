@@ -48,7 +48,7 @@
   outline: none;
 }
 
-/* вся карточка кликабельна */
+/* the whole card is clickable */
 .cardLink::after {
   content: "";
   position: absolute;
@@ -62,7 +62,7 @@
 
 .menuWrap {
   position: relative;
-  z-index: 2; /* выше растянутой ссылки */
+  z-index: 2; /* above the stretched link */
   flex-shrink: 0;
 }
 
